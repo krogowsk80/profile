@@ -8,6 +8,7 @@ no external fonts, no build-time plugins.
 - **Displayed title:** Senior Data Architect (20+ years).
 - **Visual direction:** Refreshed Agency — navy `#0b1324` hero, amber accent, light
   editorial sections, system sans + mono.
+- **Live preview:** https://krogowsk80.github.io/pubPortfolio/ (final home after cutover: https://krogowsk80.github.io/profile/).
 
 ## Preview locally
 

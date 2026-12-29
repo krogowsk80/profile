@@ -1,0 +1,50 @@
+{% assign cap = site.data.profile.capabilities %}
+{% assign patterns = site.data.profile.patterns %}
+{% assign stack = site.data.profile.tech_stack %}
+<section class="section section--soft" id="capabilities" aria-labelledby="capabilities-title">
+  <div class="container">
+    <header class="section-head">
+      <p class="eyebrow">{{ cap.eyebrow }}</p>
+      <h2 id="capabilities-title">{{ cap.title }}</h2>
+      <p class="section-intro">{{ cap.intro }}</p>
+    </header>
+
+    <ol class="pillars">
+      {% for pillar in cap.pillars %}
+      <li class="pillar">
+        <span class="pillar-num" aria-hidden="true">{{ forloop.index | prepend: "0" | slice: -2, 2 }}</span>
+        <h3 class="pillar-title">{{ pillar.title }}</h3>
+        <p class="pillar-text">{{ pillar.summary }}</p>
+        {% if pillar.tags %}
+        <ul class="tag-list" aria-label="Focus areas">
+          {% for tag in pillar.tags %}<li class="tag">{{ tag }}</li>{% endfor %}
+        </ul>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+
+    <div class="patterns" aria-labelledby="patterns-title">
+      <div class="patterns-head">
+        <h3 class="subhead" id="patterns-title">{{ patterns.title }}</h3>
+        <p class="patterns-intro">{{ patterns.intro }}</p>
+      </div>
+      <div class="patterns-grid">
+        {% for item in patterns.items %}
+        <article class="pattern-card" id="{{ item.anchor }}">
+          <h4 class="pattern-title">{{ item.title }}</h4>
+          <p class="pattern-text">{{ item.text }}</p>
+          <p class="pattern-meta">{{ item.meta }}</p>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="stack" aria-labelledby="stack-title">
+      <h3 class="stack-title" id="stack-title">{{ stack.title }}</h3>
+      <ul class="stack-list">
+        {% for tool in stack.items %}<li class="stack-chip">{{ tool }}</li>{% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>

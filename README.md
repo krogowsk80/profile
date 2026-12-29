@@ -1,30 +1,124 @@
-Agency Jekyll theme
-====================
+# krogowsk80 — personal professional profile
 
-Agency theme based on [Agency bootstrap theme ](https://startbootstrap.com/template-overviews/agency/)
+Krzysztof Rogowski's personal site: a Jekyll site rebuilt from the stock Agency
+theme for GitHub Pages. Hand-written CSS and vanilla JS — no Bootstrap, no jQuery,
+no external fonts, no build-time plugins.
 
-# How to use
+- **Purpose:** canonical profile for recruiters, peers and professional enquiries.
+- **Displayed title:** Senior Data Architect (20+ years).
+- **Visual direction:** Refreshed Agency — navy `#0b1324` hero, amber accent, light
+  editorial sections, system sans + mono.
 
-###Portfolio 
+## Preview locally
 
-Portfolio projects are in '/_posts'
+```bash
+cd site
+JEKYLL_NO_BUNDLER_REQUIRE=true ruby -e 'gem "jekyll"; load Gem.bin_path("jekyll","jekyll")' serve
+# → http://127.0.0.1:4000/pubPortfolio/
+```
 
-Images are in '/img/portfolio'
+(Or `bundle exec jekyll serve` if the `github-pages` bundle is installed.)
 
-###About
+The build uses `baseurl: /pubPortfolio/` and `url: https://krogowsk80.github.io`.
+Every internal link goes through `relative_url` / `absolute_url`, so previewing under
+`/pubPortfolio/` matches what GitHub Pages will serve.
 
-Images are in '/img/about/'
+Production build (enables GA4):
 
-###Team
+```bash
+JEKYLL_ENV=production JEKYLL_NO_BUNDLER_REQUIRE=true \
+  ruby -e 'gem "jekyll"; load Gem.bin_path("jekyll","jekyll")' build
+```
 
-Team members and info are in '_config.yml'
+## Layout
 
-Images are in '/img/team/'
+| Path | What it is |
+|---|---|
+| `index.html` | Home: hero → proof strip → capabilities → selected work → about → currently → selected writing → sectors → start a conversation → contact teaser → footer |
+| `_data/profile.yml` | All editable home/contact/footer/SEO copy, proof figures, pillars, principles, timeline, Currently cards, contact subjects |
+| `_work/*.md` | Three case studies (layout: `work`, permalink `/work/:name/`) |
+| `_insights/*.md` | Four articles (layout: `insight`, permalink `/insights/:name/`) |
+| `_includes/` | `head`, `jsonld`, `icon`, `header`, `footer`, `scripts`, and the home sections |
+| `_layouts/` | `default`, `home`, `page`, `work`, `insight`, `redirect` |
+| `work/index.html`, `insights/index.html`, `contact/index.html` | Index and contact pages |
+| `privacy/index.md`, `terms/index.md` | Plain-language privacy policy and terms |
+| `redirects/*.html` | Redirect stubs for every retired URL (see below) |
+| `assets/css/main.css` | All styles |
+| `assets/js/main.js` | Mobile nav, scroll state, subtle reveal, GA4 click events |
+| `assets/img/` | Headshot, 4 work diagrams, 3 insight diagrams, favicons, OG card |
+| `sitemap.xml`, `robots.txt`, `404.html` | Generated sitemap (redirects excluded), robots, 404 |
 
+## Editing content
 
-# Demo
+- Home copy, proof strip, pillars, principles, timeline and contact subjects live in
+  `_data/profile.yml`.
+- A case study is one Markdown file in `_work/`. Front matter supplies the card and
+  hero data (`short_title`, `card_metric`, `card_summary`, `diagram*`, `metrics`), the
+  Technology stack (`stack`), and the four "leadership layer" blocks (`scope`,
+  `tradeoff`, `business_outcome`, `after_me`).
+- An article is one Markdown file in `_insights/` with `topic`, `reading_time`,
+  `order` and `description`.
+- Images: put files in `assets/img/...` and reference them with
+  `{{ '/assets/img/...' | relative_url }}`.
 
-View this jekyll theme in action [here](https://y7kim.github.io/agency-jekyll-theme)
+## Redirects (retired URLs)
 
-=========
-For more details, read [documentation](http://jekyllrb.com/)
+All stubs are `noindex`, excluded from the sitemap, and use meta refresh + JS
+(so any `#fragment` is preserved).
+
+| Old URL | New target |
+|---|---|
+| `/insights.html` | `/insights/` |
+| `/architectural-case-studies.html` | `/work/` |
+| `/solutions-and-capabilities.html` | `/#capabilities` |
+| `/work-with-me.html` | `/#start-a-conversation` |
+| `/contact.html` | `/contact/` |
+| `/privacy-policy/`, `/terms-service/` | `/privacy/`, `/terms/` |
+| `/Databricks_HandleDataQuality.html` | `/insights/data-quality-databricks-pipelines/` |
+| `/pages/case_studies/case-study-{1,2,3}.html` | `/work/{security-first-cloud-migration,modernising-market-intelligence,rescuing-national-housing-platform}/` |
+| `/pages/insights/insight-{1,2,3}.html` | `/insights/{scd-type-1-and-2,star-schema-design,engineering-led-architect}/` |
+| `/pages/Databricks/Databricks_HandleDataQuality.html` | `/insights/data-quality-databricks-pipelines/` |
+| `/pages/solutions/solution-{1,2,3,4}.html` | `/#databricks-lakehouse`, `/#on-prem-warehouse`, `/#data-pipelines`, `/#classic-dw-bi` |
+| `/pages/sample_page.html` | `/` |
+
+## Analytics
+
+GA4 `G-3LGNXMWLWJ` is emitted **only** when `JEKYLL_ENV=production` (GitHub Pages
+builds set this), never in local preview. `assets/js/main.js` sends:
+
+| Event | Where |
+|---|---|
+| `cta_click` (`cta_id`) | Hero, conversation sections, case-study and index CTAs with `data-cta` |
+| `contact_email_click` (`enquiry_type`) | Contact subject cards (`role`, `project`, `general`), direct email (`direct`), footer email |
+| `linkedin_click` | Any link with `data-social="linkedin"` |
+| `case_study_open` (`case_study`) | Work cards and "more work" links |
+| `insight_open` (`insight`) | Writing cards and "more writing" links |
+| `resume_download` | Ready for when a resume PDF is supplied (no resume link at launch) |
+
+All events carry `link_url`, `link_text` and `link_location`.
+
+## Deferred / pending owner inputs
+
+- **No resume link at launch** — add when the new PDF exists.
+- **LinkedIn recommendations** — slot not yet rendered; only add with permission.
+- **Booking slot** — hidden. Set `booking_url` in `_config.yml` to show it.
+- **February–March 2027 review** — title ("Manager of Architecture" only if in role
+  and appropriate), Snowflake certification status, whether "Currently" is still true.
+- Deferred: separate `/capabilities/` and `/work-with-me/` pages, draw.io diagram
+  redraws, new headshot, resume PDF, personal domain / pro email.
+
+## Cutover (only after preview approval)
+
+1. Confirm `profile-src` sync is disabled (or the repo is gone).
+2. Rename `krogowsk80/profile` → `krogowsk80/profile-archive`, then make it private.
+3. Change `_config.yml` `baseurl` to `/profile/`, commit, push, and rename
+   `krogowsk80/pubPortfolio` → `krogowsk80/profile`.
+4. Confirm Pages serves from `gh-pages` root; verify `/profile/`, `/work/…`,
+   `/insights/…`, `/contact/`, `/sitemap.xml`, redirects and GA4 realtime.
+5. Submit the sitemap in Search Console; request removal of old resume URLs if indexed.
+
+## Known upstream
+
+This repository began as a fork of `y7kim/agency-jekyll-theme` (Agency Bootstrap
+theme); the original theme files were removed in the redesign. Licensed under the
+terms in `LICENSE`.

@@ -1,0 +1,17 @@
+{% assign currently = site.data.profile.currently %}
+<section class="section section--dark" id="currently" aria-labelledby="currently-title">
+  <div class="container">
+    <header class="section-head section-head--center">
+      <p class="eyebrow eyebrow--hero">{{ currently.eyebrow }}</p>
+      <h2 id="currently-title">{{ currently.title }}</h2>
+    </header>
+    <ul class="currently-grid">
+      {% for card in currently.cards %}
+      <li class="currently-card">
+        <h3 class="currently-title">{{ card.title }}</h3>
+        <p class="currently-text">{{ card.text }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>

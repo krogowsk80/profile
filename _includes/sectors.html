@@ -1,0 +1,11 @@
+{% assign sectors = site.data.profile.sectors %}
+<section class="sectors" id="sectors" aria-labelledby="sectors-title">
+  <div class="container sectors-inner">
+    <h2 class="sectors-title" id="sectors-title">{{ sectors.eyebrow }}</h2>
+    <ul class="sectors-list">
+      {% for sector in sectors.items %}
+      <li>{{ sector }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>

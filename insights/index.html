@@ -1,0 +1,45 @@
+---
+layout: default
+title: "Selected writing"
+seo_title: "Selected writing — data architecture and engineering | Krzysztof Rogowski"
+description: >-
+  Working notes on data architecture and engineering: slowly changing dimensions,
+  star schema design at scale, lakehouse performance and data quality in ETL
+  pipelines.
+permalink: /insights/
+body_class: "page-insights-index"
+---
+{% assign writing = site.data.profile.writing %}
+{% assign posts = site.insights | sort: "order" %}
+<section class="page-head page-head--soft">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ '/' | relative_url }}"><span aria-hidden="true">←</span> Home</a>
+    </nav>
+    <p class="eyebrow">{{ writing.eyebrow }}</p>
+    <h1>Writing</h1>
+    <p class="lede">{{ writing.intro }}</p>
+  </div>
+</section>
+
+<section class="section section--flush-top">
+  <div class="container">
+    <div class="posts-grid">
+      {% for post in posts %}
+      <article class="post-card">
+        <a class="post-card-link" href="{{ post.url | relative_url }}" data-analytics="insight_open" data-insight="{{ post.slug }}">
+          <p class="post-card-meta"><span>{{ post.topic }}</span><span>{{ post.reading_time }}</span></p>
+          <h2 class="post-card-title">{{ post.title }}</h2>
+          <p class="post-card-text">{{ post.description }}</p>
+          <span class="post-card-more">Read the article <span class="arrow" aria-hidden="true">→</span></span>
+        </a>
+      </article>
+      {% endfor %}
+    </div>
+
+    <div class="index-cta">
+      <p>Have a problem these notes don’t cover? I’m always happy to compare notes.</p>
+      <a class="btn btn--primary" href="{{ '/contact/' | relative_url }}" data-cta="insights_index_get_in_touch">Start a conversation <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>

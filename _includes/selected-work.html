@@ -1,0 +1,35 @@
+{% assign work = site.data.profile.work %}
+{% assign works = site.work | sort: "order" %}
+<section class="section" id="work" aria-labelledby="work-title">
+  <div class="container">
+    <header class="section-head section-head--split">
+      <div>
+        <p class="eyebrow">{{ work.eyebrow }}</p>
+        <h2 id="work-title">{{ work.title }}</h2>
+      </div>
+      <p class="section-intro">{{ work.intro }}</p>
+    </header>
+
+    <div class="work-grid">
+      {% for item in works %}
+      <article class="work-card">
+        <a class="work-card-link" href="{{ item.url | relative_url }}" data-analytics="case_study_open" data-case-study="{{ item.slug }}" aria-label="Read the case study: {{ item.short_title | escape }}">
+          <div class="work-card-media">
+            <img src="{{ item.diagram | relative_url }}" alt="{{ item.diagram_alt | escape }}" width="{{ item.diagram_width }}" height="{{ item.diagram_height }}" loading="lazy">
+          </div>
+          <div class="work-card-body">
+            <p class="work-card-metric">{{ item.card_metric }}</p>
+            <h3 class="work-card-title">{{ item.short_title }}</h3>
+            <p class="work-card-text">{{ item.card_summary }}</p>
+            <span class="work-card-more">Read the case study <span class="arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </article>
+      {% endfor %}
+    </div>
+
+    <p class="section-foot">
+      <a class="text-link" href="{{ work.all_link | relative_url }}">Browse all case studies <span class="arrow" aria-hidden="true">→</span></a>
+    </p>
+  </div>
+</section>

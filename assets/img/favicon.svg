@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Krzysztof Rogowski">
+  <rect width="64" height="64" rx="15" fill="#0b1324"/>
+  <circle cx="54" cy="10" r="16" fill="#f6b23e" opacity=".22"/>
+  <rect x="12" y="12" width="40" height="40" rx="10" fill="#f6b23e"/>
+  <text x="32" y="41.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" font-weight="800" fill="#1a1305" letter-spacing="-0.6">KR</text>
+</svg>

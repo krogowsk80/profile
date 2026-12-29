@@ -1,0 +1,110 @@
+{% assign home_url = '/' | absolute_url %}
+{% assign portrait_url = '/assets/img/krzysztof-rogowski.jpg' | absolute_url %}
+{% if page.layout == 'home' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "{{ home_url }}#person",
+      "name": "Krzysztof Rogowski",
+      "url": "{{ home_url }}",
+      "image": "{{ portrait_url }}",
+      "jobTitle": "Senior Data Architect",
+      "description": {{ site.data.profile.seo.home_description | strip_newlines | strip | jsonify }},
+      "knowsAbout": [
+        "Data architecture",
+        "Solution architecture",
+        "Data engineering",
+        "Cloud data warehousing",
+        "Databricks",
+        "Microsoft Azure",
+        "Microsoft Fabric",
+        "Snowflake",
+        "Power BI",
+        "Data governance",
+        "Enterprise BI strategy",
+        "Engineering leadership"
+      ],
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "University of Waterloo"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Greater Toronto Area",
+        "addressRegion": "Ontario",
+        "addressCountry": "CA"
+      },
+      "sameAs": [
+        "{{ site.linkedin }}",
+        "{{ site.github }}"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "{{ home_url }}#website",
+      "url": "{{ home_url }}",
+      "name": "Krzysztof Rogowski",
+      "inLanguage": "en-CA",
+      "publisher": { "@id": "{{ home_url }}#person" }
+    }
+  ]
+}
+</script>
+{% elsif page.collection == 'insights' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": {{ page.title | jsonify }},
+  "description": {{ page.description | strip_newlines | strip | jsonify }},
+  "inLanguage": "en-CA",
+  "author": {
+    "@type": "Person",
+    "name": "Krzysztof Rogowski",
+    "url": "{{ home_url }}"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Krzysztof Rogowski",
+    "url": "{{ home_url }}"
+  },
+  "mainEntityOfPage": "{{ page.url | absolute_url }}",
+  "image": "{{ '/assets/img/og-default.jpg' | absolute_url }}"
+}
+</script>
+{% elsif page.collection == 'work' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": {{ page.title | jsonify }},
+  "headline": {{ page.title | jsonify }},
+  "description": {{ page.description | strip_newlines | strip | jsonify }},
+  "inLanguage": "en-CA",
+  "creator": {
+    "@type": "Person",
+    "name": "Krzysztof Rogowski",
+    "url": "{{ home_url }}"
+  },
+  "about": {{ page.descriptor | jsonify }},
+  "url": "{{ page.url | absolute_url }}",
+  "image": "{{ page.diagram | default: '/assets/img/og-default.jpg' | absolute_url }}"
+}
+</script>
+{% else %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": {{ page.title | default: "Krzysztof Rogowski" | jsonify }},
+  "description": {{ page.description | default: site.data.profile.seo.home_description | strip_newlines | strip | jsonify }},
+  "inLanguage": "en-CA",
+  "url": "{{ page.url | absolute_url }}",
+  "isPartOf": { "@id": "{{ home_url }}#website" },
+  "about": { "@id": "{{ home_url }}#person" }
+}
+</script>
+{% endif %}

@@ -1,0 +1,28 @@
+{% assign hero = site.data.profile.hero %}
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow eyebrow--hero">{{ hero.eyebrow }}</p>
+      <h1 id="hero-title">{{ hero.title }}</h1>
+      <p class="hero-sub">{{ hero.sub }}</p>
+      <div class="hero-actions">
+        <a class="btn btn--primary btn--lg" href="{{ hero.primary_cta.url | relative_url }}" data-cta="hero_see_work">{{ hero.primary_cta.label }}</a>
+        <a class="btn btn--ghost btn--lg" href="{{ hero.secondary_cta.url | relative_url }}" data-cta="hero_get_in_touch">{{ hero.secondary_cta.label }}</a>
+        <a class="icon-btn icon-btn--dark" href="{{ site.linkedin }}" target="_blank" rel="noopener noreferrer" aria-label="Krzysztof Rogowski on LinkedIn" data-social="linkedin">
+          {% include icon.html name="linkedin" %}
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-portrait">
+      <figure class="portrait-card">
+        <img src="{{ hero.headshot | relative_url }}" alt="{{ hero.headshot_alt }}" width="500" height="500" fetchpriority="high">
+      </figure>
+      <p class="portrait-caption">
+        <span class="portrait-dot" aria-hidden="true"></span>
+        {{ hero.caption }}
+      </p>
+    </div>
+  </div>
+</section>

@@ -1,25 +1,76 @@
-  <footer>
-        <div class="container">
-            <div class="row">
-                <div class="col-md-4">
-                    <span class="copyright">Copyright &copy; {{ site.title }} {{ 'now' | date: "%Y" }}</span>
-                </div>
-                <div class="col-md-4">
-                    <ul class="list-inline social-buttons">
-                        {% for network in site.social %}
-                        <li><a href="{{ network.url }}"><i class="fa fa-{{ network.title }}"></i></a>
-                        </li>
-                        {% endfor %}
-                    </ul>
-                </div>
-                <div class="col-md-4">
-                    <ul class="list-inline quicklinks">
-                        <li><a href="#">Privacy Policy</a>
-                        </li>
-                        <li><a href="#">Terms of Use</a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </footer>
+{% assign profile = site.data.profile %}
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand brand--footer" href="{{ '/' | relative_url }}#top" aria-label="Krzysztof Rogowski — back to top">
+          <span class="brand-mark" aria-hidden="true">KR</span>
+          <span class="brand-text">
+            <span class="brand-name">Krzysztof Rogowski</span>
+            <span class="brand-role">Senior Data Architect</span>
+          </span>
+        </a>
+        <p class="footer-blurb">{{ profile.footer.blurb }}</p>
+        <ul class="social-list" aria-label="Social profiles">
+          <li>
+            <a class="social-link" href="{{ site.linkedin }}" target="_blank" rel="noopener noreferrer" aria-label="Krzysztof Rogowski on LinkedIn" data-social="linkedin">
+              {% include icon.html name="linkedin" %}
+            </a>
+          </li>
+          <li>
+            <a class="social-link" href="{{ site.github }}" target="_blank" rel="noopener noreferrer" aria-label="Krzysztof Rogowski on GitHub" data-social="github">
+              {% include icon.html name="github" %}
+            </a>
+          </li>
+          <li>
+            <a class="social-link" href="mailto:{{ site.email }}" aria-label="Email Krzysztof Rogowski" data-analytics="contact_email_click" data-enquiry-type="direct">
+              {% include icon.html name="mail" %}
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <nav class="footer-col" aria-label="Explore">
+        <h2 class="footer-heading">Explore</h2>
+        <ul class="footer-links">
+          <li><a href="{{ '/' | relative_url }}#capabilities">What I do</a></li>
+          <li><a href="{{ '/' | relative_url }}#work">Selected work</a></li>
+          <li><a href="{{ '/' | relative_url }}#about">About &amp; how I work</a></li>
+          <li><a href="{{ '/' | relative_url }}#currently">Currently</a></li>
+          <li><a href="{{ '/' | relative_url }}#writing">Selected writing</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Case studies">
+        <h2 class="footer-heading">Selected work</h2>
+        <ul class="footer-links">
+          {% assign works = site.work | sort: "order" %}
+          {% for item in works %}
+          <li><a href="{{ item.url | relative_url }}">{{ item.short_title }}</a></li>
+          {% endfor %}
+          <li><a href="{{ '/work/' | relative_url }}">All case studies</a></li>
+          <li><a href="{{ '/insights/' | relative_url }}">All writing</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-col">
+        <h2 class="footer-heading">Get in touch</h2>
+        <ul class="footer-links">
+          <li><a href="{{ '/contact/' | relative_url }}">Start a conversation</a></li>
+          <li><a href="{{ '/#start-a-conversation' | relative_url }}">Ways I can help</a></li>
+          <li><a href="mailto:{{ site.email }}" data-analytics="contact_email_click" data-enquiry-type="direct">{{ site.email }}</a></li>
+          <li><a href="{{ site.linkedin }}" target="_blank" rel="noopener noreferrer" data-social="linkedin">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; {{ profile.footer.copyright_year }} Krzysztof Rogowski. All rights reserved.</p>
+      <ul class="footer-legal">
+        <li><a href="{{ '/privacy/' | relative_url }}">Privacy</a></li>
+        <li><a href="{{ '/terms/' | relative_url }}">Terms</a></li>
+        <li><a href="{{ '/' | relative_url }}#top">Back to top ↑</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>

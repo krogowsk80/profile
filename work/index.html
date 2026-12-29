@@ -1,0 +1,50 @@
+---
+layout: default
+title: "Selected work"
+seo_title: "Selected work — data platform case studies | Krzysztof Rogowski"
+description: >-
+  Three data platform transformations: a security-first cloud migration for national
+  social services, a modernised market-intelligence platform for a national retailer,
+  and the rescue and provincial launch of a housing and homelessness platform.
+permalink: /work/
+body_class: "page-work-index"
+---
+{% assign work = site.data.profile.work %}
+{% assign works = site.work | sort: "order" %}
+<section class="page-head page-head--soft">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ '/' | relative_url }}"><span aria-hidden="true">←</span> Home</a>
+    </nav>
+    <p class="eyebrow">{{ work.eyebrow }}</p>
+    <h1>Case studies</h1>
+    <p class="lede">{{ work.intro }}</p>
+  </div>
+</section>
+
+<section class="section section--flush-top">
+  <div class="container">
+    <div class="work-grid">
+      {% for item in works %}
+      <article class="work-card">
+        <a class="work-card-link" href="{{ item.url | relative_url }}" data-analytics="case_study_open" data-case-study="{{ item.slug }}" aria-label="Read the case study: {{ item.short_title | escape }}">
+          <div class="work-card-media">
+            <img src="{{ item.diagram | relative_url }}" alt="{{ item.diagram_alt | escape }}" width="{{ item.diagram_width }}" height="{{ item.diagram_height }}" loading="lazy">
+          </div>
+          <div class="work-card-body">
+            <p class="work-card-metric">{{ item.card_metric }}</p>
+            <h2 class="work-card-title">{{ item.short_title }}</h2>
+            <p class="work-card-text">{{ item.card_summary }}</p>
+            <span class="work-card-more">Read the case study <span class="arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </article>
+      {% endfor %}
+    </div>
+
+    <div class="index-cta">
+      <p>Each case study includes the challenge, what I did, the outcome and the leadership layer — scope, trade-offs and what remained after I left.</p>
+      <a class="btn btn--primary" href="{{ '/contact/' | relative_url }}" data-cta="work_index_get_in_touch">Start a conversation <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>

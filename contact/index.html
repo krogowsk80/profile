@@ -1,0 +1,64 @@
+---
+layout: default
+title: "Contact"
+seo_title: "Contact — start a conversation | Krzysztof Rogowski"
+description: >-
+  Get in touch with Krzysztof Rogowski about a role opportunity, a project or
+  advisory enquiry, or a general question. Prefilled email subjects make it easy to
+  start the conversation.
+permalink: /contact/
+body_class: "page-contact"
+---
+{% assign contact = site.data.profile.contact %}
+<section class="page-head page-head--hero">
+  <div class="container container--narrow">
+    <p class="eyebrow eyebrow--hero">{{ contact.eyebrow }}</p>
+    <h1>{{ contact.title }}</h1>
+    <p class="lede">{{ contact.lede }}</p>
+  </div>
+</section>
+
+<section class="section section--contact">
+  <div class="container contact-grid">
+    <div class="contact-options">
+      <h2 class="subhead">Choose a subject to get started</h2>
+      {% for option in contact.options %}
+      <a class="contact-card" href="mailto:{{ contact.email }}?subject={{ option.subject_encoded }}" data-analytics="contact_email_click" data-enquiry-type="{{ option.enquiry_type }}">
+        <span class="contact-card-label">{{ option.label }}</span>
+        <span class="contact-card-text">{{ option.text }}</span>
+        <span class="contact-card-more">Email with this subject <span class="arrow" aria-hidden="true">→</span></span>
+      </a>
+      {% endfor %}
+      <p class="contact-direct">Or email me directly at <a href="mailto:{{ contact.email }}" data-analytics="contact_email_click" data-enquiry-type="direct">{{ contact.email }}</a>.</p>
+    </div>
+
+    <aside class="contact-aside">
+      <div class="contact-panel">
+        <h2 class="contact-panel-title">What to include</h2>
+        <ul class="contact-hints">
+          {% for hint in contact.hints %}
+          <li>{{ hint }}</li>
+          {% endfor %}
+        </ul>
+        <p class="contact-note">{{ contact.response_note }}</p>
+      </div>
+
+      <div class="contact-panel">
+        <h2 class="contact-panel-title">LinkedIn</h2>
+        <p class="contact-panel-text">{{ contact.linkedin_text }}</p>
+        <a class="btn btn--ghost-dark" href="{{ site.linkedin }}" target="_blank" rel="noopener noreferrer" data-social="linkedin">Connect on LinkedIn {% include icon.html name="linkedin" %}</a>
+      </div>
+
+      {% comment %}
+        Booking / scheduling embed slot — deferred (see plan v1.1). When ready,
+        set `booking_url` in _config.yml or replace this comment with the embed code.
+      {% endcomment %}
+      {% if site.booking_url and site.booking_url != "" %}
+      <div class="contact-panel contact-panel--booking">
+        <h2 class="contact-panel-title">Book a time</h2>
+        <p class="contact-panel-text"><a class="text-link" href="{{ site.booking_url }}" target="_blank" rel="noopener noreferrer" data-cta="booking_open">Open the booking calendar <span class="arrow" aria-hidden="true">→</span></a></p>
+      </div>
+      {% endif %}
+    </aside>
+  </div>
+</section>

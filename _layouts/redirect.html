@@ -1,0 +1,27 @@
+{%- assign target = page.redirect_to | relative_url -%}
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Redirecting… | Krzysztof Rogowski</title>
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="{{ page.redirect_to | absolute_url }}">
+  <meta http-equiv="refresh" content="0; url={{ target }}">
+  <script>
+    (function () {
+      var target = {{ target | jsonify }};
+      if (target.indexOf('#') === -1 && window.location.hash) { target += window.location.hash; }
+      window.location.replace(target);
+    })();
+  </script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; margin: 3rem auto; max-width: 36rem; padding: 0 1.25rem; color: #121a2b; line-height: 1.6; }
+    a { color: #8a5200; }
+  </style>
+</head>
+<body>
+  <h1>This page has moved</h1>
+  <p>Redirecting to <a href="{{ target }}">{{ target }}</a>…</p>
+</body>
+</html>

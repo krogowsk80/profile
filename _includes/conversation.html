@@ -1,0 +1,26 @@
+{% assign convo = site.data.profile.conversation %}
+<section class="section section--warm" id="start-a-conversation" aria-labelledby="conversation-title">
+  <div class="container">
+    <header class="section-head section-head--split">
+      <div>
+        <p class="eyebrow">{{ convo.eyebrow }}</p>
+        <h2 id="conversation-title">{{ convo.title }}</h2>
+      </div>
+      <p class="section-intro">{{ convo.intro }}</p>
+    </header>
+
+    <ul class="conversation-grid">
+      {% for card in convo.cards %}
+      <li class="conversation-card">
+        <span class="conversation-num" aria-hidden="true">{{ forloop.index | prepend: "0" | slice: -2, 2 }}</span>
+        <h3 class="conversation-title">{{ card.title }}</h3>
+        <p class="conversation-text">{{ card.text }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+
+    <p class="conversation-cta">
+      <a class="btn btn--primary btn--lg" href="{{ convo.cta.url | relative_url }}" data-cta="conversation_start">{{ convo.cta.label }}</a>
+    </p>
+  </div>
+</section>

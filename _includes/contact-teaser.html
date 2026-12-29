@@ -1,0 +1,15 @@
+{% assign teaser = site.data.profile.contact_teaser %}
+<section class="contact-teaser" id="contact" aria-labelledby="contact-teaser-title">
+  <div class="container contact-teaser-inner">
+    <div>
+      <h2 id="contact-teaser-title">{{ teaser.title }}</h2>
+      <p class="contact-teaser-text">{{ teaser.text }}</p>
+    </div>
+    <div class="contact-teaser-actions">
+      <a class="btn btn--primary btn--lg" href="{{ '/contact/' | relative_url }}" data-cta="teaser_get_in_touch">Get in touch <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="icon-btn icon-btn--dark" href="{{ site.linkedin }}" target="_blank" rel="noopener noreferrer" aria-label="Krzysztof Rogowski on LinkedIn" data-social="linkedin">
+        {% include icon.html name="linkedin" %}
+      </a>
+    </div>
+  </div>
+</section>

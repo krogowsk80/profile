@@ -1,0 +1,13 @@
+{% assign proof = site.data.profile.proof %}
+<section class="proof" aria-label="Career at a glance">
+  <div class="container">
+    <ul class="proof-card">
+      {% for item in proof %}
+      <li class="proof-item">
+        <span class="proof-value">{{ item.value }}</span>
+        <span class="proof-detail">{{ item.detail }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>

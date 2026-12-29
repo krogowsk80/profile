@@ -1,0 +1,48 @@
+---
+layout: default
+---
+<article class="insight">
+  <header class="page-head">
+    <div class="container container--narrow">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="{{ '/insights/' | relative_url }}"><span aria-hidden="true">←</span> Selected writing</a>
+      </nav>
+      <p class="eyebrow">{{ page.topic }} · {{ page.reading_time }}</p>
+      <h1>{{ page.title }}</h1>
+      <p class="lede">{{ page.description }}</p>
+    </div>
+  </header>
+
+  <div class="container container--narrow insight-container">
+    <div class="prose">
+      {{ content }}
+    </div>
+
+    <aside class="author-box" aria-label="About the author">
+      <img class="author-photo" src="{{ site.data.profile.hero.headshot | relative_url }}" alt="{{ site.data.profile.hero.headshot_alt }}" width="80" height="80" loading="lazy">
+      <div>
+        <p class="author-name">Krzysztof Rogowski</p>
+        <p class="author-bio">Senior Data Architect with 20+ years turning legacy data estates into governed platforms that internal teams can run. <a href="{{ '/contact/' | relative_url }}">Start a conversation</a> if you’d like to compare notes.</p>
+      </div>
+    </aside>
+
+    <nav class="more-writing" aria-label="More writing">
+      <h2 class="more-work-title">More selected writing</h2>
+      <ul class="more-work-list">
+        {% assign all_posts = site.insights | sort: "order" %}
+        {% for item in all_posts %}
+        {% if item.url != page.url %}
+        <li>
+          <a href="{{ item.url | relative_url }}" data-analytics="insight_open" data-insight="{{ item.slug }}">
+            <span class="more-work-metric">{{ item.topic }}</span>
+            <span class="more-work-name">{{ item.title }}</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        {% endif %}
+        {% endfor %}
+      </ul>
+      <p><a class="text-link" href="{{ '/insights/' | relative_url }}">All writing <span class="arrow" aria-hidden="true">→</span></a></p>
+    </nav>
+  </div>
+</article>

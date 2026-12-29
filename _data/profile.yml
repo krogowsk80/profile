@@ -1,0 +1,299 @@
+# All editable site content lives here (plus _work/ and _insights/ collections).
+# Displayed identity: Senior Data Architect. "Senior Data & Analytics Architect"
+# appears only as a search term in the page title / meta / JSON-LD.
+
+seo:
+  home_title: "Krzysztof Rogowski — Senior Data & Analytics Architect | 20+ years"
+  home_description: >-
+    Krzysztof Rogowski is a Senior Data Architect and analytics leader with 20+ years
+    turning legacy data estates into governed Databricks, Azure, Fabric and Snowflake
+    platforms that internal teams can run after he leaves.
+
+hero:
+  eyebrow: "Data & Analytics Leader · Senior Data Architect · 20+ years · Greater Toronto Area · Remote-experienced"
+  title: "Krzysztof Rogowski"
+  sub: >-
+    I lead enterprise data platform transformations — architecture, delivery and the
+    teams behind them. 20+ years across public sector, banking, retail and telecom,
+    turning legacy estates into governed Databricks, Azure, Fabric and Snowflake
+    platforms that internal teams can run after I leave.
+  primary_cta:
+    label: "See selected work"
+    url: "/#work"
+  secondary_cta:
+    label: "Get in touch"
+    url: "/contact/"
+  headshot: "/assets/img/krzysztof-rogowski.jpg"
+  headshot_alt: "Portrait of Krzysztof Rogowski"
+  caption: "Greater Toronto Area · Remote-experienced"
+
+proof:
+  - value: "20+ years"
+    detail: "in enterprise data and analytics"
+  - value: "Teams of 10–15 led"
+    detail: "architects, engineers, analysts and delivery leads"
+  - value: "Multi-million-dollar programmes"
+    detail: "delivered from strategy through to run"
+  - value: "2–4-year transformation cycles"
+    detail: "across public sector, banking, retail and telecom"
+  - value: "~85% lower infrastructure run cost"
+    detail: "when a fixed-cost warehouse moved to Databricks"
+
+capabilities:
+  eyebrow: "What I do"
+  title: "From architecture to the team that runs it"
+  intro: >-
+    I work across the whole arc of a data platform: setting direction, designing the
+    architecture, and building the delivery and governance practices that keep it
+    healthy. My leadership is technical — I spent more than a decade as a hands-on
+    engineer, so I can review the design and the code.
+  pillars:
+    - title: "Architecture & strategy"
+      summary: >-
+        Solution and data architecture, modernisation roadmaps, medallion lakehouse
+        design, build-vs-buy, and cost and risk de-risking.
+      tags: ["Data architecture", "Modernisation roadmaps", "Medallion lakehouse", "Build vs buy", "Cost & risk"]
+    - title: "Leadership & enablement"
+      summary: >-
+        Leading architects and engineers (teams of 10–15), design reviews and
+        architecture boards, CI/CD and DevOps adoption, documentation, mentoring and
+        capability transfer.
+      tags: ["Team leadership (10–15)", "Design reviews", "Architecture boards", "CI/CD & DevOps", "Mentoring", "Capability transfer"]
+    - title: "Data engineering"
+      summary: >-
+        Ingestion, change data capture, transformation and orchestration for batch and
+        change-driven pipelines, with a bias for reusable, testable patterns.
+      tags: ["PySpark", "Azure Data Factory", "Databricks Workflows", "Synapse", "Delta Lake", "CDC"]
+    - title: "Analytics & BI"
+      summary: >-
+        Semantic models and reporting people trust: star-schema design, DAX, Tabular
+        and multidimensional models, and performance tuning.
+      tags: ["Power BI", "DAX", "Tabular models", "Multidimensional models", "Star schema", "Performance tuning"]
+    - title: "Governance, security & quality"
+      summary: >-
+        Guardrails that hold up to audit: access control, masking, data quality and
+        privacy by design, built into the pipeline rather than bolted on.
+      tags: ["Unity Catalog", "Row-level security", "Data masking", "Data quality", "Privacy & audit"]
+
+patterns:
+  title: "Reference patterns I’ve delivered"
+  intro: >-
+    Four repeatable architectures behind the work above. Each engagement is shaped to
+    the organisation’s security, cost and operating constraints.
+  items:
+    - anchor: "databricks-lakehouse"
+      title: "Azure Databricks lakehouse"
+      text: >-
+        A medallion (bronze, silver, gold) lakehouse on Delta tables, orchestrated with
+        Azure Data Factory and served through Power BI.
+      meta: "Azure Data Factory · Databricks · PySpark · Delta Lake · Power BI"
+    - anchor: "on-prem-warehouse"
+      title: "On-premises warehouse with Power BI Report Server"
+      text: >-
+        A staging, warehouse and data mart design for restricted internal-cloud
+        environments, with a SharePoint portal for reports, requests and documentation.
+      meta: "SQL Server · SSIS · Power BI Report Server · SharePoint · Azure DevOps"
+    - anchor: "data-pipelines"
+      title: "Data pipeline projects"
+      text: >-
+        High-volume, dynamic processing that moves and transforms data between systems,
+        built around REST APIs, JSON and web services.
+      meta: "C# · Java · SQL Server · REST APIs · JSON · Web services"
+    - anchor: "classic-dw-bi"
+      title: "Classic data warehouse and data mart"
+      text: >-
+        Dimensional warehouses built with Informatica, SSIS, ODI or Pentaho, with
+        Cognos, SSRS or Power BI Report Server on top.
+      meta: "Informatica · SSIS · ODI · Pentaho · Cognos · Power BI · Erwin / PowerDesigner"
+
+tech_stack:
+  title: "Tools I work with"
+  items:
+    - "Databricks"
+    - "Azure"
+    - "Microsoft Fabric"
+    - "Azure Data Factory"
+    - "Synapse"
+    - "PySpark"
+    - "Python"
+    - "SQL / PL-SQL"
+    - "Power BI"
+    - "DAX"
+    - "Azure DevOps"
+    - "Unity Catalog"
+    - "Snowflake"
+    - "Oracle"
+    - "SQL Server"
+    - "Informatica"
+    - "Cognos"
+    - "Erwin / PowerDesigner"
+
+work:
+  eyebrow: "Selected work"
+  title: "Three transformations, measured by what changed"
+  intro: >-
+    Each case study follows the same structure: the challenge, what I did and the
+    outcome — plus the leadership layer: what I owned, the trade-off I made, and what
+    stayed behind after I left.
+  all_link: "/work/"
+
+about:
+  eyebrow: "About & how I work"
+  title: "Architecture that outlasts the architect"
+  paragraphs:
+    - >-
+      I’ve spent 20+ years in data and analytics, moving from hands-on data engineering
+      into architecture leadership. Today I work where architecture, delivery and team
+      leadership meet: designing governed lakehouse platforms, and building the
+      practices that let internal teams run them.
+    - >-
+      I’ve delivered for public sector, banking and wealth management,
+      telecommunications, retail and market intelligence, insurance and defence
+      organisations. I hold an Honours Bachelor of Computer Science (Software
+      Engineering) from the University of Waterloo.
+  remote: >-
+    Remote-experienced — I’ve delivered multi-year, multi-team programmes across
+    distributed teams, not just worked from home.
+  facts:
+    - label: "Based in"
+      value: "Greater Toronto Area"
+    - label: "Education"
+      value: "University of Waterloo — Honours BCS, Software Engineering"
+    - label: "Approach"
+      value: "Engineering-led · Exit-first · Capability transfer"
+  principles:
+    - title: "Engineering-led"
+      text: >-
+        I spent more than a decade as a hands-on data engineer before moving into
+        architecture leadership. I still read execution plans and review code, so my
+        designs are grounded in what a platform can actually do.
+    - title: "Exit-first"
+      text: >-
+        I measure success by what keeps working after I leave: documented decisions,
+        automated delivery, and internal people who can run and change the platform
+        without me.
+    - title: "De-risk the cloud"
+      text: >-
+        I’ve moved risk-averse organisations to Azure by shrinking the risk first —
+        security-first ingestion, anonymised aggregation, and a proof before a
+        platform-wide commitment.
+    - title: "Capability transfer"
+      text: >-
+        Mentoring, design reviews, pairing and documentation are part of the delivery,
+        not an afterthought. The team that inherits the platform should be able to
+        defend it.
+  timeline_title: "20+ years, sector by sector"
+  timeline:
+    - period: "2006–2009"
+      sector: "Telecommunications"
+      role: "Metadata Development Lead · Senior Data Engineer"
+      text: >-
+        Enterprise metadata and ETL foundations — where I learned how large
+        operational data estates really work.
+    - period: "2009–2014"
+      sector: "Banking & wealth management"
+      role: "Solution Designer · Solution Architect · Development Lead"
+      text: >-
+        Five years designing wealth-management data and reporting solutions in a
+        tightly governed financial environment.
+    - period: "2014–2022"
+      sector: "Public sector — education & social services"
+      role: "Data Architect · Solution Designer · Data Engineering Lead"
+      text: >-
+        Enterprise data platforms, metadata and reporting modernisation across a large
+        public-sector cluster.
+    - period: "2022–present"
+      sector: "Public sector — enterprise data platforms"
+      role: "Senior Data Architect"
+      text: >-
+        Architecture and technical leadership across Azure Databricks, Microsoft Fabric
+        and Power BI platforms, including national-scale migration and platform rescue
+        work.
+
+currently:
+  eyebrow: "Currently"
+  title: "Where my attention is right now"
+  cards:
+    - title: "Leading"
+      text: "Architecture design reviews, mentoring architects and engineers, and capability transfer."
+    - title: "Deepening"
+      text: "Snowflake and Microsoft Fabric lakehouse delivery at enterprise scale."
+    - title: "Exploring"
+      text: "AI-assisted data engineering: where it changes delivery economics, governance and team shape."
+
+writing:
+  eyebrow: "Selected writing"
+  title: "Notes from the architecture and delivery frontline"
+  intro: >-
+    Four working notes on the decisions that make data platforms reliable — written
+    for engineers and for the leaders who work with them.
+
+sectors:
+  eyebrow: "Sectors"
+  items:
+    - "Government / public sector"
+    - "Banking & wealth"
+    - "Telecommunications"
+    - "Retail & market intelligence"
+    - "Insurance"
+    - "Defence"
+
+conversation:
+  eyebrow: "Start a conversation"
+  title: "A data platform problem worth talking through?"
+  intro: >-
+    If you’re weighing a data platform decision, rescuing a stalled initiative, or
+    planning the team and architecture to deliver one, I’m happy to compare notes.
+    For larger engagements, I can also connect you with the right delivery team.
+  cards:
+    - title: "Data platform decisions"
+      text: "Architecture, modernisation roadmaps, build-vs-buy, cost and risk."
+    - title: "Stalled or struggling initiatives"
+      text: "Stabilising scope, architecture, delivery cadence and documentation."
+    - title: "Architecture leadership"
+      text: "Design reviews, guardrails, mentoring and capability transfer for internal teams."
+  cta:
+    label: "Start a conversation →"
+    url: "/contact/"
+
+contact_teaser:
+  title: "Rather go straight to the point?"
+  text: >-
+    Whether it’s a role, a project or a question you’re wrestling with, email is the
+    fastest way to reach me.
+
+contact:
+  eyebrow: "Contact"
+  title: "Start a conversation"
+  lede: >-
+    I welcome conversations about data leadership, architecture and platform
+    transformation — whether that’s a role, a project, or comparing notes with a peer.
+  email: "kjrogowski@yahoo.com"
+  options:
+    - label: "Role opportunity"
+      subject: "Role opportunity"
+      subject_encoded: "Role%20opportunity"
+      enquiry_type: "role"
+      text: "A permanent or contract role, and where it might fit."
+    - label: "Project or advisory enquiry"
+      subject: "Project or advisory enquiry"
+      subject_encoded: "Project%20or%20advisory%20enquiry"
+      enquiry_type: "project"
+      text: "A platform decision, a stalled initiative, or an architecture question."
+    - label: "General enquiry"
+      subject: "General enquiry"
+      subject_encoded: "General%20enquiry"
+      enquiry_type: "general"
+      text: "Anything else — including comparing notes with a peer."
+  hints:
+    - "Your organisation or team"
+    - "Your timeline"
+    - "The problem you’re trying to solve — or the role you have in mind"
+  response_note: "I read every message myself. Email and LinkedIn both reach me directly."
+  linkedin_text: "Prefer LinkedIn? Connect or send a message there."
+
+footer:
+  blurb: >-
+    Senior Data Architect and analytics leader. 20+ years turning legacy data estates
+    into governed platforms that internal teams can run.
+  copyright_year: 2026

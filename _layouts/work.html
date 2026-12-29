@@ -1,0 +1,115 @@
+---
+layout: default
+---
+<article class="case">
+  <header class="case-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="{{ '/work/' | relative_url }}"><span aria-hidden="true">←</span> Selected work</a>
+      </nav>
+      <p class="eyebrow eyebrow--hero">{{ page.descriptor }}</p>
+      <h1>{{ page.title }}</h1>
+      <p class="lede">{{ page.description }}</p>
+      <dl class="case-meta">
+        {% if page.role %}
+        <div class="case-meta-item">
+          <dt>Role</dt>
+          <dd>{{ page.role }}</dd>
+        </div>
+        {% endif %}
+        {% if page.sector %}
+        <div class="case-meta-item">
+          <dt>Sector</dt>
+          <dd>{{ page.sector }}</dd>
+        </div>
+        {% endif %}
+      </dl>
+      {% if page.metrics %}
+      <ul class="metrics-row" aria-label="Outcomes at a glance">
+        {% for metric in page.metrics %}
+        <li class="metric">
+          <span class="metric-value">{{ metric.value }}</span>
+          <span class="metric-label">{{ metric.label }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+  </header>
+
+  <div class="container case-container">
+    {% if page.diagram %}
+    <figure class="case-figure">
+      <img src="{{ page.diagram | relative_url }}" alt="{{ page.diagram_alt | escape }}" width="{{ page.diagram_width }}" height="{{ page.diagram_height }}" fetchpriority="high">
+      {% if page.diagram_caption %}<figcaption>{{ page.diagram_caption }}</figcaption>{% endif %}
+    </figure>
+    {% endif %}
+
+    <div class="case-layout">
+      <div class="prose case-prose">
+        {{ content }}
+      </div>
+      <aside class="case-aside" aria-label="Technology stack and anonymisation note">
+        {% if page.stack %}
+        <h2 class="aside-title">Stack</h2>
+        <ul class="tag-list">
+          {% for item in page.stack %}<li class="tag">{{ item }}</li>{% endfor %}
+        </ul>
+        {% endif %}
+        <p class="case-note">Client details anonymised; specifics available on request.</p>
+      </aside>
+    </div>
+
+    <section class="leadership" aria-labelledby="leadership-heading">
+      <header class="section-head">
+        <p class="eyebrow">The leadership layer</p>
+        <h2 id="leadership-heading">What I owned, and what stayed behind</h2>
+      </header>
+      <div class="leadership-grid">
+        <div class="leadership-card">
+          <h3>Scope I owned</h3>
+          <p>{{ page.scope }}</p>
+        </div>
+        <div class="leadership-card">
+          <h3>Trade-off I made</h3>
+          <p>{{ page.tradeoff }}</p>
+        </div>
+        <div class="leadership-card">
+          <h3>Business outcome</h3>
+          <p>{{ page.business_outcome }}</p>
+        </div>
+        <div class="leadership-card">
+          <h3>What remained after me</h3>
+          <p>{{ page.after_me }}</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="case-cta">
+      <div>
+        <h2>Facing something similar?</h2>
+        <p>If you’re weighing a platform decision or rescuing a stalled initiative, I’m happy to compare notes.</p>
+      </div>
+      <a class="btn btn--primary btn--lg" href="{{ '/contact/' | relative_url }}" data-cta="case_get_in_touch">Start a conversation <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+
+    <nav class="more-work" aria-label="More case studies">
+      <h2 class="more-work-title">More selected work</h2>
+      <ul class="more-work-list">
+        {% assign all_work = site.work | sort: "order" %}
+        {% for item in all_work %}
+        {% if item.url != page.url %}
+        <li>
+          <a href="{{ item.url | relative_url }}" data-analytics="case_study_open" data-case-study="{{ item.slug }}">
+            <span class="more-work-metric">{{ item.card_metric }}</span>
+            <span class="more-work-name">{{ item.short_title }}</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        {% endif %}
+        {% endfor %}
+      </ul>
+      <p><a class="text-link" href="{{ '/work/' | relative_url }}">All case studies <span class="arrow" aria-hidden="true">→</span></a></p>
+    </nav>
+  </div>
+</article>

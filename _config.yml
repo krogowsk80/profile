@@ -1,42 +1,71 @@
+# Site configuration — Krzysztof Rogowski, personal professional profile
+# Preview / production URL notes:
+#   Preview on GitHub Pages:  https://krogowsk80.github.io/pubPortfolio/  (baseurl: /pubPortfolio/)
+#   After repo-name swap:     https://krogowsk80.github.io/profile/       (baseurl: /profile/)
+# All internal links are generated with relative_url / absolute_url, so the
+# cutover is a one-line change to `baseurl`.
+
+title: Krzysztof Rogowski
+tagline: Senior Data Architect
+description: >-
+  Krzysztof Rogowski is a Senior Data Architect and analytics leader with 20+ years
+  turning legacy data estates into governed Databricks, Azure, Fabric and Snowflake
+  platforms that internal teams can run after he leaves.
 url: https://krogowsk80.github.io
 baseurl: /pubPortfolio/
-
-# Site settings
-title: Overlooking precipice of Integration
 email: kjrogowski@yahoo.com
-description: "Through hard work and determination build Better Busienss Intelligence and Analytics Systems.  Utelizing modern tools, architectures and ai."
+linkedin: https://www.linkedin.com/in/krzysztof-rogowski-1199036
+github: https://github.com/krogowsk80
+ga4_id: G-3LGNXMWLWJ
+locale: en_CA
+timezone: America/Toronto
 
-
-# Team names, titles and social links
-people:
-- name: Krzysztof Rogowski
-  pic: 2
-  position: Lead BI Architect
-  social:
-    - title: twitter
-      url: #
-    - title: facebook
-      url: #
-    - title: stack-overflow
-      url: #
-
-# Social networks usernames (many more available: google-plus, flickr, dribbble, pinterest, instagram, tumblr, linkedin, etc.)
-# social:
-#  - title: twitter
-#    url: http://twitter.com/jekyllrb
-#  - title: facebook
-#    url:
-#  - title: stack-overflow
-#    url: http://stackoverflow.com/questions/tagged/jekyll
-#  - title: bitbucket 
-#    url: http://bitbucket.org/jekyll
-#  - title: github
-#    url: http://github.com/jekyll
-
-# Postal address (add as many lines as necessary)
-address:
-  - line: Grater Toronto Area, Ontario, Canada
+# Set once the booking/scheduling embed is ready (currently deferred — hidden slot).
+booking_url: ""
 
 # Build settings
 markdown: kramdown
+highlighter: rouge
 permalink: pretty
+
+kramdown:
+  input: GFM
+  hard_wrap: false
+  auto_ids: true
+  syntax_highlighter: rouge
+
+collections:
+  work:
+    output: true
+    permalink: /work/:name/
+  insights:
+    output: true
+    permalink: /insights/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: "pages"
+    values:
+      layout: page
+  - scope:
+      path: ""
+      type: "work"
+    values:
+      layout: work
+      body_class: page-work
+  - scope:
+      path: ""
+      type: "insights"
+    values:
+      layout: insight
+      body_class: page-insight
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - LICENSE
+  - vendor
+  - .bundle
+  - node_modules

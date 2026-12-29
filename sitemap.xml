@@ -12,7 +12,7 @@ permalink: /sitemap.xml
   </url>
 {%- assign pages = site.pages | sort: 'url' -%}
 {%- for p in pages -%}
-{%- if p.sitemap == false or p.url == '/' or p.url == '/sitemap.xml' or p.url == '/robots.txt' or p.url == '/404.html' -%}{%- continue -%}{%- endif -%}
+{%- if p.sitemap == false or p.url == '/' or p.url == '/sitemap.xml' or p.url == '/robots.txt' or p.url == '/404.html' or p.url contains '/assets/' -%}{%- continue -%}{%- endif -%}
   <url>
     <loc>{{ p.url | absolute_url }}</loc>
     <priority>{% if p.url == '/work/' or p.url == '/insights/' or p.url == '/contact/' %}0.8{% else %}0.4{% endif %}</priority>

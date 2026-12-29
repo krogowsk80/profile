@@ -30,7 +30,7 @@ hero:
 proof:
   - value: "20+ years"
     detail: "in enterprise data and analytics"
-  - value: "Teams of 10–15 led"
+  - value: "Teams of 3–6 led"
     detail: "architects, engineers, analysts and delivery leads"
   - value: "Multi-million-dollar programmes"
     detail: "delivered from strategy through to run"
@@ -55,10 +55,10 @@ capabilities:
       tags: ["Data architecture", "Modernisation roadmaps", "Medallion lakehouse", "Build vs buy", "Cost & risk"]
     - title: "Leadership & enablement"
       summary: >-
-        Leading architects and engineers (teams of 10–15), design reviews and
+        Leading architects and engineers (teams of 3–6), design reviews and
         architecture boards, CI/CD and DevOps adoption, documentation, mentoring and
         capability transfer.
-      tags: ["Team leadership (10–15)", "Design reviews", "Architecture boards", "CI/CD & DevOps", "Mentoring", "Capability transfer"]
+      tags: ["Team leadership (3–6)", "Design reviews", "Architecture boards", "CI/CD & DevOps", "Mentoring", "Capability transfer"]
     - title: "Data engineering"
       summary: >-
         Ingestion, change data capture, transformation and orchestration for batch and

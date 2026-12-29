@@ -3,27 +3,27 @@ title: "Architecting a security-first cloud migration for national social servic
 short_title: "Security-first cloud migration"
 seo_title: "Security-first cloud migration for national social services | Krzysztof Rogowski"
 description: >-
-  How a national social-services department moved 646M+ records to a governed Azure
-  Databricks lakehouse — its first production workload on Azure — without opening
-  direct cloud-to-on-premises database access.
+  How a national social-services department moved hundreds of millions of records to
+  a governed Azure Databricks lakehouse — its first production workload on Azure —
+  without opening direct cloud-to-on-premises database access.
 order: 1
 descriptor: "National social-services department"
 role: "Solution Architect & Technical Lead"
 sector: "Public sector · Social services"
 metrics:
-  - value: "646M+"
-    label: "records in the lakehouse"
-  - value: "100+"
-    label: "source tables ingested"
-  - value: "30+"
-    label: "legacy models consolidated"
-  - value: "215+"
-    label: "users served"
-card_metric: "646M+ records"
+  - value: "Hundreds of millions"
+    label: "of records in the lakehouse"
+  - value: "First"
+    label: "production workload on Azure for the department"
+  - value: "Dozens"
+    label: "of legacy models consolidated"
+  - value: "Hundreds"
+    label: "of users served"
+card_metric: "Hundreds of millions of records"
 card_summary: >-
-  A national social-services department’s first production workload on Azure: 20+
-  years of sensitive data moved into a governed Databricks lakehouse without opening
-  direct cloud-to-on-premises access.
+  A national social-services department’s first production workload on Azure: two
+  decades of sensitive data moved into a governed Databricks lakehouse without
+  opening direct cloud-to-on-premises access.
 diagram: "/assets/img/work/databricks-lakehouse.jpg"
 diagram_width: 961
 diagram_height: 654
@@ -48,8 +48,8 @@ tradeoff: >-
   near-real-time later.
 business_outcome: >-
   The department’s first production workload on Azure, delivered as a pattern other
-  initiatives could reuse. 30+ fragmented reporting models became unified star
-  schemas; 646M+ records (~98 GB compressed) were served through a governed lakehouse
+  initiatives could reuse. Dozens of fragmented reporting models became unified star
+  schemas; hundreds of millions of records were served through a governed lakehouse
   with PII masked from general users; reporting moved from maintenance exhaustion to
   an automated, monitored pipeline.
 after_me: >-
@@ -62,7 +62,7 @@ after_me: >-
 
 ## The challenge
 
-A national social-services department held more than 20 years of sensitive social-services data across several lines of business. Strict security policies prohibited direct database access from the cloud to on-premises systems. The existing estate — a fragmented mix of Oracle, Cognos and legacy ETL — was suffering from maintenance exhaustion: more than 30 disparate reporting models served external partner agencies, and every change added risk.
+A national social-services department held two decades of sensitive social-services data across several lines of business. Strict security policies prohibited direct database access from the cloud to on-premises systems. The existing estate — a fragmented mix of Oracle, Cognos and legacy ETL — was suffering from maintenance exhaustion: dozens of disparate reporting models served external partner agencies, and every change added risk.
 
 The department needed a route into Azure that security and privacy teams could approve, not an exception to the rules.
 
@@ -74,8 +74,8 @@ Rather than argue for direct access, I designed around the policy. Oracle Golden
 
 ### A medallion lakehouse on Databricks and Unity Catalog
 
-- **Silver layer:** high-performance Delta tables for 100+ source tables, including a 300M+ record master table carrying full Type 2 slowly changing dimension history for a complete audit trail.
-- **Gold layer:** 30+ legacy reporting models consolidated into a unified set of star schemas, drastically reducing maintenance overhead.
+- **Silver layer:** high-performance Delta tables for a wide estate of source tables, including a master table with hundreds of millions of rows carrying full Type 2 slowly changing dimension history for a complete audit trail.
+- **Gold layer:** dozens of legacy reporting models consolidated into a unified set of star schemas, drastically reducing maintenance overhead.
 - **Governance:** Unity Catalog and dynamic data masking shield PII from general users while keeping it available to authorised staff.
 
 ### Native orchestration where no scheduler existed
@@ -91,5 +91,5 @@ With no third-party scheduling tool in place, I architected an orchestration fra
 ## The outcome
 
 - **First on Azure:** the first project in the department to reach production on Azure.
-- **Scale and performance:** 646M+ records (~98 GB compressed) managed in a governed, automated lakehouse serving 215+ users.
+- **Scale and performance:** hundreds of millions of records managed in a governed, automated lakehouse serving hundreds of users.
 - **Consolidation:** a brittle, fragmented reporting environment replaced by a scalable, governed cloud ecosystem built on unified star schemas.

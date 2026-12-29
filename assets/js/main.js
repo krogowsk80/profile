@@ -94,6 +94,104 @@
     }
   }
 
+  /* ---------- Analytics consent (GA4 loads only after Accept) ---------- */
+  var consentBanner = document.querySelector('[data-consent-banner]');
+  var consentCurrent = consentBanner ? consentBanner.querySelector('[data-consent-current]') : null;
+  var gaScriptTag = document.querySelector('script[data-ga4-id]');
+  var gaId = gaScriptTag ? gaScriptTag.getAttribute('data-ga4-id') : '';
+  var CONSENT_KEY = 'kr-consent';
+  var lastConsentTrigger = null;
+
+  function readConsent() {
+    try { return window.localStorage.getItem(CONSENT_KEY); } catch (e) { return null; }
+  }
+
+  function writeConsent(value) {
+    try { window.localStorage.setItem(CONSENT_KEY, value); } catch (e) {}
+  }
+
+  function loadAnalytics() {
+    if (!gaId) return;
+    window['ga-disable-' + gaId] = false;
+    if (window.__krAnalyticsLoaded) return;
+    window.__krAnalyticsLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', gaId);
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(gaId);
+    document.head.appendChild(s);
+  }
+
+  function disableAnalytics() {
+    if (!gaId) return;
+    window['ga-disable-' + gaId] = true;
+    var host = window.location.hostname;
+    var domains = ['', '; domain=' + host, '; domain=.' + host];
+    document.cookie.split(';').forEach(function (cookie) {
+      var name = cookie.split('=')[0].trim();
+      if (name.indexOf('_ga') === 0) {
+        domains.forEach(function (domain) {
+          document.cookie = name + '=; Max-Age=0; path=/' + domain;
+        });
+      }
+    });
+  }
+
+  function hideConsentBanner() {
+    if (!consentBanner) return;
+    consentBanner.hidden = true;
+    if (lastConsentTrigger && typeof lastConsentTrigger.focus === 'function') {
+      lastConsentTrigger.focus();
+    }
+    lastConsentTrigger = null;
+  }
+
+  function showConsentBanner(trigger) {
+    if (!consentBanner) return;
+    lastConsentTrigger = trigger || null;
+    var current = readConsent();
+    if (consentCurrent) {
+      consentCurrent.hidden = !current;
+      consentCurrent.textContent = current === 'granted'
+        ? 'Current setting: accepted.'
+        : (current === 'denied' ? 'Current setting: rejected.' : '');
+    }
+    consentBanner.hidden = false;
+  }
+
+  if (consentBanner && gaId) {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-consent-choice]'), function (btn) {
+      btn.addEventListener('click', function () {
+        var choice = btn.getAttribute('data-consent-choice');
+        writeConsent(choice);
+        if (choice === 'granted') {
+          loadAnalytics();
+        } else {
+          disableAnalytics();
+        }
+        hideConsentBanner();
+      });
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-consent-open]'), function (btn) {
+      btn.addEventListener('click', function () { showConsentBanner(btn); });
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && !consentBanner.hidden && lastConsentTrigger) hideConsentBanner();
+    });
+
+    var savedConsent = readConsent();
+    if (savedConsent === 'granted') {
+      loadAnalytics();
+    } else if (savedConsent !== 'denied') {
+      showConsentBanner(null);
+    }
+  }
+
   /* ---------- Analytics events (GA4) ---------- */
   function sectionOf(el) {
     var section = el.closest('section, header, footer, article');

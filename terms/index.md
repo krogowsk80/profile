@@ -16,6 +16,10 @@ By accessing or using this website (the “Site”), you agree to these Terms of
 
 You may read the Site, quote short passages with attribution and a link back, and share links to its pages. You may not republish substantial parts of the Site — including case studies, articles or diagrams — as your own or for commercial purposes without written permission.
 
+## Views are my own
+
+The views, opinions and technical assessments expressed on this Site are my own and do not represent those of my employer or clients. Case studies are anonymised, describe past work in general terms, and are provided for informational purposes only.
+
 ## Code snippets and technical content
 
 Code snippets, architectural patterns, diagrams and technical notes are provided for educational and informational purposes only. They are not professional advice for your particular situation. If you adapt a code snippet for your own project, you do so at your own risk: test and verify everything in a non-production environment before relying on it. I make no warranty that any example is complete, accurate or suitable for your environment.

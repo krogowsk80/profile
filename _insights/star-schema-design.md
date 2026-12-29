@@ -10,7 +10,7 @@ topic: "Data modelling"
 reading_time: "8 min read"
 ---
 
-In my [previous post]({{ '/insights/scd-type-1-and-2/' | relative_url }}) we tackled historical tracking with SCD Type 1 and Type 2 logic. But managing history is only half the battle. Once your data is clean and historically accurate, how do you structure it so a BI dashboard can query 200 million records without timing out?
+In my [previous post]({{ '/insights/scd-type-1-and-2/' | relative_url }}) we tackled historical tracking with SCD Type 1 and Type 2 logic. But managing history is only half the battle. Once your data is clean and historically accurate, how do you structure it so a BI dashboard can query hundreds of millions of records without timing out?
 
 The answer lies in the architectural bedrock of the modern data warehouse: the star schema.
 
@@ -55,13 +55,13 @@ The most critical decision in fact table design is its grain: what does one row 
 
 ### Scale and performance: partitioning the detail
 
-With massive datasets — 200+ million row fact tables — a pristine star schema is not enough on its own. You must engineer for the physical realities of data retrieval.
+With massive datasets — fact tables with hundreds of millions of rows — a pristine star schema is not enough on its own. You must engineer for the physical realities of data retrieval.
 
-Detail-level facts accumulate historical records that are no longer needed for day-to-day operational reporting. To relieve performance bottlenecks, partitioning is mandatory. By physically partitioning the fact table (most commonly by `Date_Key` or `Month_ID`, occasionally by a regional or business-grain column), you let the query engine perform partition pruning. If an analyst queries the last 30 days of data, the database ignores the physical files holding five years of history. Combined with proper indexing, partitioning is the difference between a dashboard loading in two seconds and two minutes.
+Detail-level facts accumulate historical records that are no longer needed for day-to-day operational reporting. To relieve performance bottlenecks, partitioning is mandatory. By physically partitioning the fact table (most commonly by `Date_Key` or `Month_ID`, occasionally by a regional or business-grain column), you let the query engine perform partition pruning. If an analyst queries a single month of data, the database ignores the physical files holding years of history. Combined with proper indexing, partitioning is the difference between a dashboard that loads in seconds and one that takes minutes.
 
 ## Summary facts: designing for the executive view
 
-Even with perfect partitioning, calculating year-over-year performance or seasonality on the fly from a 200-million-row detail fact table is computationally expensive. Executive KPI dashboards demand sub-second response times, and scanning millions of rows of atomic data will never achieve that.
+Even with perfect partitioning, calculating year-over-year performance or seasonality on the fly from a detail fact table with hundreds of millions of rows is computationally expensive. Executive KPI dashboards demand sub-second response times, and scanning millions of rows of atomic data will never achieve that.
 
 This is where summary fact tables become critical. I routinely design aggregated fact tables at a summarised grain (for example, monthly sales by region rather than individual transactions). These summary tables act as a high-speed layer for the most critical, high-level dashboards, leaving detail-level fact tables for deep-dive exploratory analytics.
 

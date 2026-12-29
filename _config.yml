@@ -66,6 +66,7 @@ exclude:
   - Gemfile.lock
   - README.md
   - LICENSE
+  - NOTICE
   - vendor
   - .bundle
   - node_modules

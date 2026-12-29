@@ -4,27 +4,26 @@ short_title: "Rescuing a national housing platform"
 seo_title: "Rescuing a national housing platform | Krzysztof Rogowski"
 description: >-
   A high-visibility housing and homelessness data platform was failing in production
-  two years into development. Within about three months it was stabilised, then
-  re-architected, de-risked for Azure and launched to municipal agencies across the
-  province.
+  years into development. Within a quarter it was stabilised, then re-architected,
+  de-risked for Azure and launched to municipal agencies across the province.
 order: 3
 descriptor: "Provincial housing and homelessness platform"
 role: "Senior BI Solution Architect & Strategic Advisor"
 sector: "Public sector · Housing & social services"
 metrics:
-  - value: "~3 months"
-    label: "from failing to stable"
-  - value: "60 days"
+  - value: "One quarter"
+    label: "from failing in production to stable"
+  - value: "Weeks"
     label: "to restore stakeholder confidence"
   - value: "First"
     label: "Azure proof of concept in the department"
   - value: "Provincial"
     label: "launch to municipal agencies"
-card_metric: "~3 months to stabilise"
+card_metric: "One quarter to stabilise"
 card_summary: >-
-  A failing, high-visibility housing and homelessness platform stabilised in about
-  three months, re-architected, de-risked for the cloud and launched to municipal
-  agencies across the province.
+  A failing, high-visibility housing and homelessness platform stabilised in a quarter,
+  re-architected, de-risked for the cloud and launched to municipal agencies across
+  the province.
 diagram: "/assets/img/work/local-data-warehouse.jpg"
 diagram_width: 665
 diagram_height: 653
@@ -60,7 +59,7 @@ after_me: >-
 
 ## The challenge
 
-Two years into development, a high-visibility housing and homelessness data platform was failing in production. It was meant to replace manual, Excel-based reporting for funding and assistance programmes; instead it was burdened by brittle design and a lack of governance.
+After years of development, a high-visibility housing and homelessness data platform was failing in production. It was meant to replace manual, Excel-based reporting for funding and assistance programmes; instead it was burdened by brittle design and a lack of governance.
 
 - **An optics crisis.** The failure was eroding stakeholder trust. Restoring confidence had to come before anything else.
 - **A cloud deadlock.** Leadership viewed the cloud as high-risk, and the path to Azure was blocked by internal politics and security concerns.
@@ -69,7 +68,7 @@ Two years into development, a high-visibility housing and homelessness data plat
 
 ### Stabilise first
 
-My first priority was to stabilise the existing environment within 60 days and restore confidence while diagnosing the deeper structural flaws in the data mart. Within three months the system moved from “failed” to “functional”. I then led a full architectural rework, replacing flawed database designs with a model aligned to actual business requirements.
+My first priority was to stabilise the existing environment within weeks and restore confidence while diagnosing the deeper structural flaws in the data mart. Within a quarter the system moved from “failed” to “functional”. I then led a full architectural rework, replacing flawed database designs with a model aligned to actual business requirements.
 
 ### Break the cloud deadlock
 

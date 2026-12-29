@@ -82,10 +82,24 @@ All stubs are `noindex`, excluded from the sitemap, and use meta refresh + JS
 | `/pages/solutions/solution-{1,2,3,4}.html` | `/#databricks-lakehouse`, `/#on-prem-warehouse`, `/#data-pipelines`, `/#classic-dw-bi` |
 | `/pages/sample_page.html` | `/` |
 
-## Analytics
+## Analytics and consent
 
-GA4 `G-3LGNXMWLWJ` is emitted **only** when `JEKYLL_ENV=production` (GitHub Pages
-builds set this), never in local preview. `assets/js/main.js` sends:
+The GA4 measurement ID (`_config.yml` → `ga4_id`, `G-3LGNXMWLWJ`) is wired in **only**
+when `JEKYLL_ENV=production` (GitHub Pages builds set this), never in local preview:
+`_includes/scripts.html` adds `data-ga4-id` to the main script in production.
+
+**Google Analytics is consent-gated.** The gtag script is not in the HTML: it is
+injected by `assets/js/main.js` only after the visitor clicks **Accept** in the cookie
+banner (`_includes/consent.html`, styled in `assets/css/main.css`, shown site-wide by
+`_layouts/default.html`).
+
+- **Accept** stores `kr-consent=granted` in `localStorage` and loads gtag.
+- **Reject** stores `kr-consent=denied`; no Google script, cookie or request is made.
+- Rejecting after accepting sets `ga-disable-<id>` and removes `_ga*` cookies.
+- **Cookie settings** in the footer reopens the banner to change the choice.
+- Without JavaScript no banner is shown and no analytics loads.
+
+When consent is granted, `assets/js/main.js` sends:
 
 | Event | Where |
 |---|---|
@@ -118,8 +132,11 @@ All events carry `link_url`, `link_text` and `link_location`.
    `/insights/…`, `/contact/`, `/sitemap.xml`, redirects and GA4 realtime.
 5. Submit the sitemap in Search Console; request removal of old resume URLs if indexed.
 
-## Known upstream
+## Known upstream and licence
 
 This repository began as a fork of `y7kim/agency-jekyll-theme` (Agency Bootstrap
-theme); the original theme files were removed in the redesign. Licensed under the
-terms in `LICENSE`.
+theme); the original theme files were removed in the redesign. The Apache-2.0
+`LICENSE` applies only to theme-derived code. All site content (text, case studies,
+articles, diagrams, images and the custom design) is © Krzysztof Rogowski and is not
+licensed for reuse — see `NOTICE` for details and for the Simple Icons (CC0) credit
+for the LinkedIn/GitHub glyphs.

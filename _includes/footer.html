@@ -65,10 +65,14 @@
     </div>
 
     <div class="footer-bottom">
-      <p>&copy; {{ profile.footer.copyright_year }} Krzysztof Rogowski. All rights reserved.</p>
+      <div class="footer-bottom-text">
+        <p>&copy; {{ profile.footer.copyright_year }} Krzysztof Rogowski. All rights reserved.</p>
+        <p class="footer-disclaimer">Views are my own and do not represent my employer or clients.</p>
+      </div>
       <ul class="footer-legal">
         <li><a href="{{ '/privacy/' | relative_url }}">Privacy</a></li>
         <li><a href="{{ '/terms/' | relative_url }}">Terms</a></li>
+        <li><button type="button" class="footer-legal-btn" data-consent-open>Cookie settings</button></li>
         <li><a href="{{ '/' | relative_url }}#top">Back to top ↑</a></li>
       </ul>
     </div>

@@ -8,21 +8,22 @@ no external fonts, no build-time plugins.
 - **Displayed title:** Senior Data Architect (20+ years).
 - **Visual direction:** Refreshed Agency — navy `#0b1324` hero, amber accent, light
   editorial sections, system sans + mono.
-- **Live preview:** https://krogowsk80.github.io/pubPortfolio/ (final home after cutover: https://krogowsk80.github.io/profile/).
+- **Live:** https://krogowsk80.github.io/profile/ (the site was cut over from the
+  `/pubPortfolio/` preview on 2026-12-29).
 
 ## Preview locally
 
 ```bash
 cd site
 JEKYLL_NO_BUNDLER_REQUIRE=true ruby -e 'gem "jekyll"; load Gem.bin_path("jekyll","jekyll")' serve
-# → http://127.0.0.1:4000/pubPortfolio/
+# → http://127.0.0.1:4000/profile/
 ```
 
 (Or `bundle exec jekyll serve` if the `github-pages` bundle is installed.)
 
-The build uses `baseurl: /pubPortfolio/` and `url: https://krogowsk80.github.io`.
-Every internal link goes through `relative_url` / `absolute_url`, so previewing under
-`/pubPortfolio/` matches what GitHub Pages will serve.
+The build uses `baseurl: /profile/` and `url: https://krogowsk80.github.io`.
+Every internal link goes through `relative_url` / `absolute_url`; to render a
+preview under the old `/pubPortfolio/` path, override with `--baseurl /pubPortfolio/`.
 
 Production build (enables GA4):
 
@@ -122,15 +123,13 @@ All events carry `link_url`, `link_text` and `link_location`.
 - Deferred: separate `/capabilities/` and `/work-with-me/` pages, draw.io diagram
   redraws, new headshot, resume PDF, personal domain / pro email.
 
-## Cutover (only after preview approval)
+## Cutover record (2026-12-29)
 
-1. Confirm `profile-src` sync is disabled (or the repo is gone).
-2. Rename `krogowsk80/profile` → `krogowsk80/profile-archive`, then make it private.
-3. Change `_config.yml` `baseurl` to `/profile/`, commit, push, and rename
-   `krogowsk80/pubPortfolio` → `krogowsk80/profile`.
-4. Confirm Pages serves from `gh-pages` root; verify `/profile/`, `/work/…`,
-   `/insights/…`, `/contact/`, `/sitemap.xml`, redirects and GA4 realtime.
-5. Submit the sitemap in Search Console; request removal of old resume URLs if indexed.
+1. Disabled the `profile-src` workflow "Build and Deploy to Public Profile" (it pushed the old site to `krogowsk80/profile`).
+2. Renamed `krogowsk80/profile` → `krogowsk80/profile-archive`, then made it private.
+3. Set `_config.yml` `baseurl` to `/profile/`, committed and pushed; renamed `krogowsk80/pubPortfolio` → `krogowsk80/profile`.
+4. GitHub Pages serves the new site at `https://krogowsk80.github.io/profile/` from `gh-pages` root.
+5. Search Console: submit `https://krogowsk80.github.io/profile/sitemap.xml`; check old resume URLs are de-indexed and request removal if indexed.
 
 ## Known upstream and licence
 

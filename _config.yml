@@ -1,9 +1,8 @@
 # Site configuration — Krzysztof Rogowski, personal professional profile
-# Preview / production URL notes:
-#   Preview on GitHub Pages:  https://krogowsk80.github.io/pubPortfolio/  (baseurl: /pubPortfolio/)
-#   After repo-name swap:     https://krogowsk80.github.io/profile/       (baseurl: /profile/)
+# Production URL: https://krogowsk80.github.io/profile/  (baseurl: /profile/)
+# Preview URL:    https://krogowsk80.github.io/pubPortfolio/  (baseurl: /pubPortfolio/ — used before cutover)
 # All internal links are generated with relative_url / absolute_url, so the
-# cutover is a one-line change to `baseurl`.
+# baseurl is the only setting that changes between preview and production.
 
 title: Krzysztof Rogowski
 tagline: Senior Data Architect
@@ -12,7 +11,7 @@ description: >-
   turning legacy data estates into governed Databricks, Azure, Fabric and Snowflake
   platforms that internal teams can run after he leaves.
 url: https://krogowsk80.github.io
-baseurl: /pubPortfolio/
+baseurl: /profile/
 email: kjrogowski@yahoo.com
 linkedin: https://www.linkedin.com/in/krzysztof-rogowski-1199036
 github: https://github.com/krogowsk80
